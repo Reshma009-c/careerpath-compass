@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CareerPath architecture
+- Keep local demo data reads and writes in src/lib/career-data.ts and share state through CareerProvider; this gives future Cloud persistence one replacement boundary.
+- Shared student navigation belongs in the root layout; career UI modules live in src/components/career and each section has a routable URL.
+- This initial app is explicitly frontend-only: never simulate authentication, AI evaluation or shared admin access as a connected service.
